@@ -1,0 +1,545 @@
+
+/* =================================
+   OCEAN EMBED - EXPLORE PAGE
+================================= */
+
+.explore-page {
+  min-height: 100vh;
+  width: 100%;
+  color: #f5faff;
+  background:
+    radial-gradient(ellipse at 85% 25%, #075080 0%, transparent 40%),
+    linear-gradient(135deg, #03172f, #052c50 65%, #031b36);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Navigation */
+
+.explore-navbar {
+  height: 88px;
+  padding: 0 3%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(65, 190, 255, 0.3);
+  background: rgba(1, 19, 41, 0.75);
+}
+
+.explore-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.cyan {
+  color: #08c5f4;
+}
+
+.brand-icon {
+  color: #08c5f4;
+  font-size: 42px;
+  font-weight: bold;
+}
+
+.explore-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px;
+  border: 1px solid rgba(100, 180, 255, 0.2);
+  border-radius: 40px;
+  background: rgba(12, 52, 88, 0.8);
+}
+
+.explore-nav button {
+  padding: 12px 23px;
+  color: white;
+  background: transparent;
+  border: none;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.explore-nav button.active {
+  color: #001b37;
+  font-weight: bold;
+  background: linear-gradient(120deg, #16d8ed, #0787fa);
+}
+
+/* Main content */
+
+.explore-content {
+  max-width: 1600px;
+  margin: auto;
+  padding: 28px 3% 45px;
+}
+
+/* Heading */
+
+.explore-heading {
+  margin-bottom: 22px;
+}
+
+.back-button {
+  padding: 10px 18px;
+  border: 1px solid rgba(120, 200, 255, 0.35);
+  border-radius: 30px;
+  color: white;
+  background: rgba(18, 65, 105, 0.8);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.explore-heading h1 {
+  margin: 12px 0 8px;
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 750;
+  letter-spacing: -1.5px;
+}
+
+.explore-heading h1 span {
+  color: #08bdf1;
+}
+
+.explore-heading p {
+  margin: 0;
+  color: #d5e7f7;
+  font-size: 17px;
+}
+
+.heading-line {
+  width: 65px;
+  height: 3px;
+  margin-top: 16px;
+  background: #09c9f4;
+  border-radius: 5px;
+}
+
+/* Main layout */
+
+.explore-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(300px, 0.9fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* Map */
+
+.map-panel {
+  height: 450px;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #20bce8;
+  border-radius: 19px;
+  background: #075080;
+}
+
+.map-component {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.map-component > * {
+  width: 100%;
+  height: 100%;
+}
+
+.map-component .leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #075080;
+}
+
+.map-region-label {
+  position: absolute;
+  z-index: 3;
+  left: 53%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  text-shadow: 0 2px 5px #00152c;
+  pointer-events: none;
+  text-align: center;
+}
+
+.map-region-label.north {
+  top: 12%;
+}
+
+.map-region-label.central {
+  top: 42%;
+}
+
+.map-region-label.south {
+  top: 73%;
+}
+
+.map-divider {
+  position: absolute;
+  z-index: 2;
+  left: 7%;
+  width: 86%;
+  border-top: 2px dashed rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+}
+
+.divider-one {
+  top: 34%;
+}
+
+.divider-two {
+  top: 66%;
+}
+
+/* Selection panel */
+
+.selection-panel {
+  padding: 24px;
+  border: 1px solid rgba(55, 180, 245, 0.5);
+  border-radius: 20px;
+  background: rgba(3, 36, 69, 0.85);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 28px;
+  min-height: 450px;
+  box-sizing: border-box;
+}
+.panel-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 0 15px;
+  font-size: 19px;
+}
+
+.panel-icon,
+.location-icon {
+  color: #0dcaf4;
+  font-size: 27px;
+}
+
+.date-input {
+  width: 100%;
+  height: 58px;
+  padding: 14px;
+  box-sizing: border-box;
+
+  background: #0b3965 !important;
+  color: #ffffff !important;
+  color-scheme: dark;
+
+  border: 1px solid rgba(110, 190, 255, 0.3);
+  border-radius: 13px;
+  font-size: 15px;
+}
+
+.date-input::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+.region-card {
+  min-height: 90px;
+  padding: 16px;
+}
+
+.region-symbol {
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: #13d0f5;
+  font-size: 35px;
+  background: linear-gradient(135deg, #075b91, #087dbb);
+  border-radius: 12px;
+}
+
+.region-card h3 {
+  margin: 0 0 7px;
+  font-size: 15px;
+}
+
+.region-card p {
+  margin: 0;
+  color: #d6e7f7;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Coordinates */
+
+.coordinate-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(100, 190, 245, 0.2);
+}
+
+.coordinate-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.coordinate-info span {
+  color: #a9c9df;
+  font-size: 12px;
+}
+
+.coordinate-info strong {
+  font-size: 14px;
+}
+
+/* Temperature button */
+
+.temperature-button {
+  width: 100%;
+  min-height: 58px;
+  border: none;
+  border-radius: 40px;
+  color: #002747;
+  background: linear-gradient(110deg, #18d8ed, #0789f5);
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.temperature-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 22px rgba(0, 190, 255, 0.25);
+}
+
+.temperature-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Bottom information strip */
+
+.explore-info {
+  margin-top: 28px;
+  padding: 19px 25px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid rgba(65, 170, 235, 0.35);
+  border-radius: 17px;
+  background: rgba(5, 43, 80, 0.75);
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 0 20px;
+}
+
+.info-item:not(:last-child) {
+  border-right: 1px solid rgba(120, 190, 235, 0.35);
+}
+
+.info-icon {
+  color: #0bcaf4;
+  font-size: 34px;
+  flex-shrink: 0;
+}
+
+.info-item p {
+  margin: 0;
+  color: #d5e7f6;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Responsive design */
+
+@media (max-width: 900px) {
+  .explore-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-panel {
+    height: 400px;
+  }
+
+  .selection-panel {
+    gap: 20px;
+  }
+
+  .explore-info {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .info-item {
+    padding: 12px 0;
+  }
+
+  .info-item:not(:last-child) {
+    border-right: none;
+    border-bottom: 1px solid rgba(120, 190, 235, 0.35);
+  }
+}
+
+@media (max-width: 600px) {
+  .explore-navbar {
+    height: auto;
+    min-height: 75px;
+    padding: 12px 4%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .explore-brand {
+    font-size: 23px;
+  }
+
+  .brand-icon {
+    font-size: 30px;
+  }
+
+  .explore-nav {
+    width: 100%;
+    justify-content: space-around;
+  }
+
+  .explore-nav button {
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+
+  .explore-content {
+    padding: 22px 4% 35px;
+  }
+
+  .explore-heading h1 {
+    font-size: 33px;
+  }
+
+  .explore-heading p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .map-panel {
+    height: 350px;
+    border-radius: 13px;
+  }
+
+  .map-region-label {
+    font-size: 13px;
+  }
+
+  .selection-panel {
+    padding: 18px;
+  }
+
+  .explore-info {
+    padding: 12px 18px;
+  }
+}
+
+/* Leaflet satellite map */
+
+.map-panel {
+  position: relative;
+  overflow: hidden;
+  height: 450px;
+}
+
+.map-component {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ocean-leaflet-map {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  background: #075080;
+  z-index: 1;
+}
+
+/* Selected ocean location */
+
+.ocean-marker-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.ocean-marker {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(0, 190, 255, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+.ocean-marker-dot {
+  width: 12px;
+  height: 12px;
+  background: #08c9f5;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #08c9f5;
+}
+
+/* Geographic labels */
+
+.ocean-region-label {
+  background: transparent;
+  border: none;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ocean-region-label span {
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  text-shadow:
+    0 2px 5px #00152c,
+    0 0 8px #00152c;
+}
+
+/* Leaflet zoom buttons */
+
+.leaflet-control-zoom a {
+  color: #087bbd !important;
+  background: #082f54 !important;
+  border-color: #1b82b8 !important;
+}
+
+.leaflet-control-attribution {
+  font-size: 9px !important;
+  background: rgba(2, 20, 40, 0.8) !important;
+  color: #c5d9e8 !important;
+}
+
+.leaflet-control-attribution a {
+  color: #20c8ef !important;
+}
+
+@media (max-width: 600px) {
+  .map-panel {
+    height: 350px;
+  }
+}
+
